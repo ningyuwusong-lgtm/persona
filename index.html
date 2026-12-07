@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>女神异闻录 · PERSONA 介绍网站</title>
+<meta name="description" content="女神异闻录 P3 / P4 / P5 介绍网站：年代史、作品、塔罗与阿尔卡那测验，三种美术风格、各作双重空间自由切换。">
+<meta name="theme-color" content="#03060e">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/themes-p4p5.css">
+</head>
+<body data-work="p3" data-space="normal">
+
+<!-- ============================ 开场 ============================ -->
+<div class="boot" id="boot">
+  <div class="boot-inner">
+    <div class="boot-mark">PERSONA</div>
+    <div class="boot-sub">P3 / P4 / P5 — INTRODUCTION SYSTEM</div>
+    <div class="boot-bar"><i></i></div>
+    <div class="boot-status"><span id="bootStatus">LOADING</span><span>P3 · P4 · P5</span></div>
+  </div>
+</div>
+
+<!-- ============================ 氛围层 ============================ -->
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+
+<!-- ============================ 顶栏 ============================ -->
+<header class="site-header">
+  <a class="brand" href="#/" aria-label="女神异闻录 · 首页">
+    <span class="brand-mark">P</span>
+    <span class="brand-txt">
+      <b>女神异闻录</b>
+      <i>PERSONA · P3 / P4 / P5</i>
+    </span>
+  </a>
+
+  <nav class="nav" id="nav" aria-label="主导航">
+    <a href="#/" data-route="home"><b>入坑</b><i>START</i></a>
+    <a href="#/p3" data-route="p3"><b>P3</b><i>DARK HOUR</i></a>
+    <a href="#/p4" data-route="p4"><b>P4</b><i>TV WORLD</i></a>
+    <a href="#/p5" data-route="p5"><b>P5</b><i>PHANTOM</i></a>
+    <a href="#/archive" data-route="archive"><b>作品库</b><i>ALL GAMES</i></a>
+    <a href="#/arcana" data-route="arcana"><b>塔罗</b><i>ARCANA</i></a>
+    <a href="#/quiz" data-route="quiz"><b>测验</b><i>QUIZ</i></a>
+  </nav>
+
+  <div class="hud">
+    <div class="hud-clock">
+      <b id="hudTime">00:00:00</b>
+      <small id="hudCountdown">UNTIL 00:00</small>
+    </div>
+    <button class="dh-btn" id="dhToggle" aria-pressed="false" title="切换另一种空间（快捷键 D）">
+      <span class="dh-led"></span><b id="dhLabel">影时间</b>
+    </button>
+    <button class="icon-btn" id="soundToggle" aria-pressed="false" title="播放 / 暂停程序化配乐（快捷键 M）" aria-label="播放或暂停配乐">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9v6h4l5 4V5L8 9H4z"/>
+        <path d="M16.5 8.5a5 5 0 0 1 0 7" class="wave"/>
+        <path d="M19 6a9 9 0 0 1 0 12" class="wave"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============================================================= LANDING -->
+<section class="view is-active" data-view="home" id="view-home">
+
+  <div class="landing-hero container">
+    <p class="eyebrow">NEW TO PERSONA? / 从这里开始</p>
+    <h1 class="landing-title">
+      <span class="en grad-text">PERSONA</span>
+      <span class="cn">女神异闻录 <span>·</span> 新手入坑指南</span>
+    </h1>
+    <p class="landing-lede">
+      第一次听说《女神异闻录》？没问题——<b>不用按顺序玩</b>，每作都是独立故事。<br>
+      先花一分钟看懂它是什么，再挑一部最适合你的开始。P3 的深夜蓝、P4 的明黄、P5 的猩红，风格各不相同。
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn--primary" href="#starter" data-scrollto="starter"><span>测你该从哪作入坑</span><i>✦</i></a>
+      <a class="btn" href="#what-is" data-scrollto="what-is"><span>它是什么？</span><i>↓</i></a>
+      <a class="btn btn--ghost" href="#pick" data-scrollto="pick"><span>哪一作适合我</span><i>→</i></a>
+    </div>
+    <p class="hero-notfor" id="heroNotFor"></p>
+  </div>
+
+  <!-- 什么是女神异闻录 -->
+  <div class="container">
+    <section class="section section--tight" id="what-is">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">WHAT IS PERSONA</p>
+          <h3>一分钟看懂 <em>它是什么</em></h3>
+          <p id="giOneLiner">——</p>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="openGlossary"><span>名词小词典</span><i>✦</i></button>
+      </div>
+      <div class="gi-points" id="giPoints"></div>
+    </section>
+  </div>
+
+  <!-- 三作入口 -->
+  <div class="container">
+    <div class="work-select">
+      <a class="work-card work-card--p3" href="#/p3">
+        <span class="wc-tag">III / DARK HOUR</span>
+        <span class="wc-en">P3</span>
+        <span class="wc-cn">女神异闻录 3</span>
+        <span class="wc-desc">辰巳ポートアイランド · 影时间与塔耳塔洛斯。深夜蓝、斜切与第 25 小时。</span>
+        <span class="wc-go">进入 P3 <i>→</i></span>
+      </a>
+      <a class="work-card work-card--p4" href="#/p4">
+        <span class="wc-tag">IV / TV WORLD</span>
+        <span class="wc-en">P4</span>
+        <span class="wc-cn">女神异闻录 4</span>
+        <span class="wc-desc">稻羽市 · 深夜电视与雾。明黄、电视雪花与小镇日常。</span>
+        <span class="wc-go">进入 P4 <i>→</i></span>
+      </a>
+      <a class="work-card work-card--p5" href="#/p5">
+        <span class="wc-tag">V / METAVERSE</span>
+        <span class="wc-en">P5</span>
+        <span class="wc-cn">女神异闻录 5</span>
+        <span class="wc-desc">东京 · 心之怪盗团与殿堂。猩红、漫画分镜与酸性爵士。</span>
+        <span class="wc-go">进入 P5 <i>→</i></span>
+      </a>
+    </div>
+  </div>
+
+  <!-- 哪一作适合你 -->
+  <div class="container">
+    <section class="section section--tight" id="pick">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">WHICH ONE FOR YOU</p>
+          <h3>哪一作适合你 <em>选一个开始</em></h3>
+          <p>三部都是优秀的起点。按你的口味对号入座——不确定就先从 P5 皇家版开始。</p>
+        </div>
+      </div>
+      <div class="pick-grid" id="pickGrid"></div>
+      <div class="pick-note reveal">
+        <b>常见疑问：要按顺序玩吗？</b> 不用。各作故事独立，选一部喜欢的直接开玩即可，玩完再补其它也不迟。
+      </div>
+    </section>
+  </div>
+
+  <!-- 测你该从哪作入坑 -->
+  <div class="container">
+    <section class="section section--tight" id="starter">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">STARTER QUIZ / 4 题</p>
+          <h3>测你该从哪作入坑 <em>30 秒</em></h3>
+          <p>四道小题，看看 P3 / P4 / P5 哪一部最适合当你入坑的第一作。</p>
+        </div>
+      </div>
+      <div class="starter-wrap" id="starterWrap"></div>
+    </section>
+  </div>
+
+  <!-- 口碑与避坑 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="social-avoid">
+        <div class="sa-col">
+          <p class="eyebrow">WHY IT'S LOVED / 口碑</p>
+          <ul class="social-list" id="socialList"></ul>
+        </div>
+        <div class="sa-col sa-col--avoid">
+          <p class="eyebrow">BEFORE YOU BUY / 避坑</p>
+          <ul class="avoid-list" id="avoidList"></ul>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 常见问题 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h3>新手常见问题 <em>答疑</em></h3>
+        </div>
+      </div>
+      <div class="faq-list" id="faqList"></div>
+    </section>
+  </div>
+
+  <!-- 四大板块 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">SECTIONS</p>
+          <h3>四个板块 <em>浏览全站</em></h3>
+          <p>年代史、作品、塔罗与测验——从任何一作进入后，这些内容都共用同一套档案库。</p>
+        </div>
+      </div>
+      <div class="hub-grid">
+        <a class="hub-card hub-card--timeline" href="#/timeline">
+          <span class="hub-idx">01</span>
+          <h4>年代史 <small>HISTORY</small></h4>
+          <p>发售年表与世界观年表的双线时间轴，按类型筛选、点击查看作品。</p>
+          <span class="hub-arrow">→</span>
+        </a>
+        <a class="hub-card hub-card--archive" href="#/archive">
+          <span class="hub-idx">02</span>
+          <h4>作品 <small>ARCHIVE</small></h4>
+          <p>全系列作品档案：搜索、类型筛选、排序与收藏，线索都在这里。</p>
+          <span class="hub-arrow">→</span>
+        </a>
+        <a class="hub-card hub-card--arcana" href="#/arcana">
+          <span class="hub-idx">03</span>
+          <h4>塔罗 <small>ARCANA</small></h4>
+          <p>从 0 号愚者到 XXI 号世界，22 张阿尔卡那，翻牌看正逆与代表角色。</p>
+          <span class="hub-arrow">→</span>
+        </a>
+        <a class="hub-card hub-card--quiz" href="#/quiz">
+          <span class="hub-idx">04</span>
+          <h4>测验 <small>QUIZ</small></h4>
+          <p>七道题，测出属于你的阿尔卡那，并保存你的结果。</p>
+          <span class="hub-arrow">→</span>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+</section>
+
+<!-- ============================================================= P3 (原首页) -->
+<section class="view" data-view="p3" id="view-p3">
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PERSONA 3 / DARK HOUR</p>
+        <h1 class="hero-title">
+          <span class="en grad-text">P3</span>
+          <span class="cn">女神异闻录 3 <span>·</span> 影时间</span>
+          <span class="sub">DARK HOUR / 第 25 小时</span>
+        </h1>
+        <p class="hero-lede">
+          一天与一天之间，藏着无人知晓的第 25 个小时。<br>
+          转入月光馆学园的少年，加入特别课外活动部，<br>
+          在每天午夜的<b>影时间</b>里，与阴影、与塔耳塔洛斯、与那个必然到来的夜晚同行。
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn--primary" href="#/p3" data-scrollto="p3-cast"><span>看角色</span><i>→</i></a>
+          <a class="btn" href="#/quiz"><span>测你的阿尔卡那</span><i>✦</i></a>
+          <button class="btn btn--ghost" id="heroDh"><span>切换影时间</span><i>24:00</i></button>
+        </div>
+        <div class="hero-meta">
+          <span class="pill"><span class="dot"></span> 普通 / 影时间</span>
+          <span class="pill">PERSONA 3 美学</span>
+          <span class="pill">全站离线可用</span>
+        </div>
+        <div class="work-badges" data-badges="p3"></div>
+      </div>
+
+      <div class="clock-wrap">
+        <div class="clock-stage">
+          <div class="clock-ring"></div>
+          <div class="clock-badge" id="clockBadge">DARK HOUR / 影時間</div>
+          <svg class="clock-svg" viewBox="0 0 400 400" role="img" aria-label="影时间时钟，显示当前时间与距离午夜的进度">
+            <circle class="clock-face" cx="200" cy="200" r="188"></circle>
+            <circle class="clock-progress" id="clockProgress" cx="200" cy="200" r="176"
+                    stroke-dasharray="1105.84" stroke-dashoffset="0" transform="rotate(-90 200 200)"></circle>
+            <g id="clockTicks"></g>
+            <g id="clockNums">
+              <text class="clock-num" x="200" y="46">12</text>
+              <text class="clock-num" x="354" y="206">3</text>
+              <text class="clock-num" x="200" y="366">6</text>
+              <text class="clock-num" x="46" y="206">9</text>
+            </g>
+            <line class="clock-hand clock-hand--h" id="handH" x1="200" y1="200" x2="200" y2="118"></line>
+            <line class="clock-hand clock-hand--m" id="handM" x1="200" y1="200" x2="200" y2="76"></line>
+            <line class="clock-hand clock-hand--s" id="handS" x1="200" y1="222" x2="200" y2="58"></line>
+            <circle class="clock-center" cx="200" cy="200" r="6"></circle>
+          </svg>
+          <div class="clock-note">「一天与一天之间，藏着无人知晓的一小时。」<br>— 影时间 / DARK HOUR</div>
+        </div>
+        <div class="clock-readout">
+          <b id="clockTime">00:00:00</b>
+          <span id="clockSub">UNTIL DARK HOUR</span>
+        </div>
+      </div>
+
+      <div class="hero-ghost" aria-hidden="true">00</div>
+    </div>
+  </div>
+
+  <!-- 作品介绍 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="work-intro reveal">
+        <div class="wi-lead">
+          <p class="eyebrow">ABOUT / PERSONA 3</p>
+          <h3 class="wi-title">关于《女神异闻录 3》<em>MEMENTO MORI</em></h3>
+          <p class="wi-text">2006 年，系列从都市怪谈走向「时间」本身。玩家扮演转入月光馆学园的少年，加入特别课外活动部（SEES）：白天上课、打工、经营社群，零点的「影时间」里则攀爬巨大的塔耳塔洛斯。它用一个日历般推进的一年，逼你思考「人终将死去，那这一天天为何还要认真地过」。</p>
+          <p class="wi-text">《FES》《携带版》与 2024 年的《Reload》三次改写同一段青春——第 25 个小时、蓝色海水般的夜、以及月亮背面那个必然到来的告别。</p>
+        </div>
+        <dl class="wi-facts">
+          <div><dt>首发</dt><dd>2006 · PS2</dd></div>
+          <div><dt>关键词</dt><dd>影时间 · 塔耳塔洛斯 · 社群</dd></div>
+          <div><dt>标志意象</dt><dd>枪 · 月亮 · 第 25 小时</dd></div>
+          <div><dt>本页角色</dt><dd>12 位 SEES 成员</dd></div>
+        </dl>
+      </div>
+      <div class="wi-points">
+        <article class="wi-point">
+          <span class="wi-num">01</span>
+          <h4>日历式的一年</h4>
+          <p>学校、考试、社团与临睡前的每一个选择，都与「活着的有限」紧绑在一起。</p>
+        </article>
+        <article class="wi-point">
+          <span class="wi-num">02</span>
+          <h4>影时间</h4>
+          <p>午夜多出的第 25 个小时，日常褪色、阴影现身。切换它，本页会淌进黄绿色的异色世界。</p>
+        </article>
+        <article class="wi-point">
+          <span class="wi-num">03</span>
+          <h4>社群与告别</h4>
+          <p>与伙伴们建立的羁绊，最后都指向同一件事：记住那些不在了的人。</p>
+        </article>
+      </div>
+      <div class="work-extra reveal" data-wextra="p3"></div>
+    </section>
+  </div>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrackP3"></div>
+  </div>
+
+  <!-- 数据总览 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="stats" id="homeStats"></div>
+    </section>
+  </div>
+
+  <!-- 美学解析 -->
+  <div class="container">
+    <section class="section">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">ART DIRECTION / WHY P3</p>
+          <h3>蓝色、斜切与第 25 小时 <em>为什么是 P3</em></h3>
+          <p>本站的视觉语言全部来自《女神异闻录 3》与《Reload》：深蓝与黑色压住整页，青色只用来打亮最重要的东西。下面三件事，是这套风格真正的骨架。</p>
+        </div>
+        <a class="sec-link" href="#/about">设计说明 →</a>
+      </div>
+      <div class="feature-grid">
+        <article class="feature reveal" style="--d:0ms">
+          <span class="idx">01 / COLOR</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+            <circle cx="24" cy="24" r="19"/><path d="M24 5v38M5 24h38"/><circle cx="24" cy="24" r="7"/>
+          </svg>
+          <h4>蓝色不是背景，是叙事</h4>
+          <p>P3 的蓝不是"科技蓝"，而是一种接近深夜的海水色。它让日常显得安静，也让影时间显得更危险。本站沿用了这套层级：深蓝做底、白色做字、青色只留给关键操作。</p>
+        </article>
+        <article class="feature reveal" style="--d:80ms">
+          <span class="idx">02 / DARK HOUR</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M24 6a18 18 0 1 0 18 18A14 14 0 0 1 24 6z"/><path d="M24 16v10l6 4"/>
+          </svg>
+          <h4>影时间：把世界调成另一种颜色</h4>
+          <p>点击右上角的「影时间」，整站会从深蓝翻转为病态的黄绿色——就像每天零点世界换了一套色谱。时钟变成 24:00，粒子也会跟着变色。这是本站最主要的交互实验。</p>
+        </article>
+        <article class="feature reveal" style="--d:160ms">
+          <span class="idx">03 / TYPE &amp; TEXTURE</span>
+          <svg class="ico" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4">
+            <path d="M8 40L24 8l16 32"/><path d="M15 28h18"/><path d="M10 40h28"/>
+          </svg>
+          <h4>斜切、颗粒与巨大的字</h4>
+          <p>P3 的排版几乎从不水平：标题被斜切、数字被放大到边框之外、角色剪影压在色块上。我们用 <code>skewX(-7deg)</code>、巨大的描边数字与全屏胶片颗粒复刻这种"不安定的版式"。</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- 角色 -->
+  <div class="container">
+    <section class="section section--tight" id="p3-cast">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">SEES / PERSONA USERS</p>
+          <h3>特别课外活动部 <em>角色</em></h3>
+          <p>点击卡片翻面：正面是官方立绘，背面是阿尔卡那、初始人格面具与一句印象台词。立绘 © ATLUS / SEGA。</p>
+        </div>
+        <a class="sec-link" href="#/arcana">阿尔卡那 →</a>
+      </div>
+      <div class="char-grid" data-cast="p3"></div>
+    </section>
+  </div>
+
+  <!-- 面具 -->
+  <div class="container">
+    <section class="section section--tight" id="p3-mask">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">PERSONA COMPENDIUM / MASK</p>
+          <h3>面具图鉴 <em>Persona</em></h3>
+          <p>塔耳塔洛斯与天鹅绒房间里的另一个自己。每一张面具都附上<b>获取路径</b>与代表性<b>技能</b>，可按获取方式筛选。</p>
+        </div>
+        <span class="result-count" data-pcount="p3"></span>
+      </div>
+      <div class="chips persona-filter" data-pfilter="p3" role="group" aria-label="按获取方式筛选面具"></div>
+      <div class="persona-grid" data-personas="p3"></div>
+    </section>
+  </div>
+  <div class="container">
+    <section class="section section--tight">
+      <div class="space-band space-band--p3 reveal">
+        <div>
+          <p class="eyebrow">DUAL SPACE / DARK HOUR</p>
+          <h3>普通 ⇄ 影时间</h3>
+          <p>每一天的午夜，世界会多出第 25 个小时。点击右上角的「影时间」，整页从深夜蓝翻转为病态的黄绿——颜色本身就是叙事。</p>
+          <div class="actions" style="margin-top:18px">
+            <button class="btn btn--primary btn--sm" data-toggle-space><span>切换影时间</span><i>24:00</i></button>
+            <a class="btn btn--ghost btn--sm" href="#/quiz"><span>测你的阿尔卡那</span><i>✦</i></a>
+          </div>
+        </div>
+        <div class="space-preview space-preview--p3" aria-hidden="true"><b>24:00</b></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============================================================= P4 -->
+<section class="view" data-view="p4" id="view-p4">
+  <div class="work-head work-head--p4">
+    <div class="container">
+      <p class="eyebrow">PERSONA 4 / TV WORLD</p>
+      <h2 class="work-h2"><span class="work-no">IV</span>女神异闻录 4<em>IT'S ABOUT TRUTH</em></h2>
+      <p class="work-lede">稻羽市，雨夜的零点，电视里会出现另一个人。转学生鸣上悠与伙伴们组成搜查队，一边调查连续失踪案，一边在电视世界里直面每个人不愿承认的「另一面」。</p>
+      <div class="space-switch" data-space-switch>
+        <button class="is-active" data-space="normal">普通 · 日常</button>
+        <button data-space="tv">电视空间 · TV WORLD</button>
+      </div>
+      <div class="work-badges" data-badges="p4"></div>
+    </div>
+  </div>
+
+  <!-- 作品介绍 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="work-intro reveal">
+        <div class="wi-lead">
+          <p class="eyebrow">ABOUT / PERSONA 4</p>
+          <h3 class="wi-title">关于《女神异闻录 4》<em>IT'S ABOUT TRUTH</em></h3>
+          <p class="wi-text">2008 年，系列离开大都会，搬进多雨的乡间小镇稻羽市。转学生鸣上悠住进舅舅家，和花村阳介、里中千枝、天城雪子等人组成「特别搜查队」：雨夜的零点，电视里会出现另一个人的影像，连续失踪案由此展开。主题从「面对死亡」转向「接纳自己不想要的那一面」。</p>
+          <p class="wi-text">明黄色与黑色、青春悬疑与小镇日常，《黄金版》又把它补成一段长得让人不舍得结束的夏天。它也是三作里最「温暖」的一部。</p>
+        </div>
+        <dl class="wi-facts">
+          <div><dt>首发</dt><dd>2008 · PS2（2012 黄金版）</dd></div>
+          <div><dt>关键词</dt><dd>深夜电视 · 雾 · 真相</dd></div>
+          <div><dt>标志意象</dt><dd>电视 · 雨 · 眼镜</dd></div>
+          <div><dt>本页角色</dt><dd>9 位特别搜查队成员</dd></div>
+        </dl>
+      </div>
+      <div class="wi-points">
+        <article class="wi-point">
+          <span class="wi-num">01</span>
+          <h4>深夜电视</h4>
+          <p>雨夜的零点，频道里映出下一个人的身影。谜题一层压一层，直到雾散。</p>
+        </article>
+        <article class="wi-point">
+          <span class="wi-num">02</span>
+          <h4>电视世界</h4>
+          <p>切换「电视空间」，本页会掠过雪花与扫描线，翻进电波紫的另一层。</p>
+        </article>
+        <article class="wi-point">
+          <span class="wi-num">03</span>
+          <h4>接纳阴影</h4>
+          <p>每个伙伴都要在电视里，直面那个自己最不愿承认的「另一面」。</p>
+        </article>
+      </div>
+      <div class="work-extra reveal" data-wextra="p4"></div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section section--tight">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">INABA / SEARCH TEAM</p>
+          <h3>特别搜查队 <em>角色</em></h3>
+          <p>明黄与黑的青春悬疑。点击卡片翻面查看阿尔卡那与人格面具。</p>
+        </div>
+        <a class="sec-link" href="#/arcana">阿尔卡那 →</a>
+      </div>
+      <div class="char-grid" data-cast="p4"></div>
+    </section>
+  </div>
+
+  <!-- 面具 -->
+  <div class="container">
+    <section class="section section--tight" id="p4-mask">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">PERSONA COMPENDIUM / MASK</p>
+          <h3>面具图鉴 <em>Persona</em></h3>
+          <p>电视世界与现实之间，另一个自己的化身。每一张面具都附上<b>获取路径</b>与代表性<b>技能</b>，可按获取方式筛选。</p>
+        </div>
+        <span class="result-count" data-pcount="p4"></span>
+      </div>
+      <div class="chips persona-filter" data-pfilter="p4" role="group" aria-label="按获取方式筛选面具"></div>
+      <div class="persona-grid" data-personas="p4"></div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section section--tight">
+      <div class="space-band space-band--p4 reveal">
+        <div>
+          <p class="eyebrow">DUAL SPACE / TV WORLD</p>
+          <h3>日常 ⇄ 电视世界</h3>
+          <p>走进那台只在雨夜亮起的电视，世界就翻进另一层：雾、扭曲的电波与你的影子。切换电视空间，整页会掠过雪花与扫描线。</p>
+          <div class="actions" style="margin-top:18px">
+            <button class="btn btn--primary btn--sm" data-toggle-space><span>切换电视空间</span><i>◈</i></button>
+          </div>
+        </div>
+        <div class="space-preview space-preview--p4" aria-hidden="true"><b>00:00</b></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============================================================= P5 -->
+<section class="view" data-view="p5" id="view-p5">
+  <div class="work-head work-head--p5">
+    <div class="container">
+      <p class="eyebrow">PERSONA 5 / PHANTOM THIEVES</p>
+      <h2 class="work-h2"><span class="work-no">V</span>女神异闻录 5<em>TAKE YOUR HEART</em></h2>
+      <p class="work-lede">被诬陷的少年雨宫莲转学到东京，意外踏入名为「殿堂」的心之世界。他与同伴组成心之怪盗团，用「改心」撬动腐败的大人世界。红黑配色、酸性爵士与漫画分镜式的演出。</p>
+      <div class="space-switch" data-space-switch>
+        <button class="is-active" data-space="normal">普通 · 日常</button>
+        <button data-space="meta">印象空间 · MEMENTOS</button>
+      </div>
+      <div class="work-badges" data-badges="p5"></div>
+    </div>
+  </div>
+
+  <!-- 作品介绍 -->
+  <div class="container">
+    <section class="section section--tight">
+      <div class="work-intro reveal">
+        <div class="wi-lead">
+          <p class="eyebrow">ABOUT / PERSONA 5</p>
+          <h3 class="wi-title">关于《女神异闻录 5》<em>TAKE YOUR HEART</em></h3>
+          <p class="wi-text">2016 年，系列第一次真正走向全球。被诬陷的少年雨宫莲转学到东京，白天是咖啡店的住客与学生，夜里是率领「心之怪盗团」的 Joker。他们潜入腐败大人的「殿堂」，扭转扭曲的欲望，让对方「改心」。红与黑的配色、酸性爵士、漫画分镜式的演出，把反叛做成了一门美学。</p>
+          <p class="wi-text">《皇家版》（Royal）补上第三学期与新角色。普通人的欲望沉入地铁深处汇成印象空间——那也正是怪盗们「改心」的舞台。</p>
+        </div>
+        <dl class="wi-facts">
+          <div><dt>首发</dt><dd>2016 · PS3 / PS4（2020 皇家版）</dd></div>
+          <div><dt>关键词</dt><dd>怪盗团 · 殿堂 · 印象空间</dd></div>
+          <div><dt>标志意象</dt><dd>面具 · 红黑 · 预告函</dd></div>
+          <div><dt>本页角色</dt><dd>11 位心之怪盗团成员</dd></div>
+        </dl>
+      </div>
+      <div class="wi-points">
+        <article class="wi-point">
+          <span class="wi-num">01</span>
+          <h4>改心</h4>
+          <p>潜入目标的殿堂、偷走扭曲欲望的核心，逼大人面对自己做过的事。</p>
+        </article>
+        <article class="wi-point">
+          <span class="wi-num">02</span>
+          <h4>印象空间</h4>
+          <p>切换「印象空间」，本页被猩红吞没、斜切分镜撕开——改心的地下舞台。</p>
+        </article>
+        <article class="wi-point">
+          <span class="wi-num">03</span>
+          <h4>反叛的美学</h4>
+          <p>从 UI 到战斗，一切都像被撕下的漫画分镜，红黑与速度线就是态度。</p>
+        </article>
+      </div>
+      <div class="work-extra reveal" data-wextra="p5"></div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section section--tight">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">PHANTOM THIEVES</p>
+          <h3>心之怪盗团 <em>角色</em></h3>
+          <p>红与黑、反叛与自由。点击卡片翻面查看阿尔卡那与人格面具。</p>
+        </div>
+        <a class="sec-link" href="#/arcana">阿尔卡那 →</a>
+      </div>
+      <div class="char-grid" data-cast="p5"></div>
+    </section>
+  </div>
+
+  <!-- 面具 -->
+  <div class="container">
+    <section class="section section--tight" id="p5-mask">
+      <div class="sec-head reveal">
+        <div>
+          <p class="eyebrow">PERSONA COMPENDIUM / MASK</p>
+          <h3>面具图鉴 <em>Persona</em></h3>
+          <p>反叛的另一张脸——「另一个自己」的化身。每一张面具都附上<b>获取路径</b>与代表性<b>技能</b>，可按获取方式筛选。</p>
+        </div>
+        <span class="result-count" data-pcount="p5"></span>
+      </div>
+      <div class="chips persona-filter" data-pfilter="p5" role="group" aria-label="按获取方式筛选面具"></div>
+      <div class="persona-grid" data-personas="p5"></div>
+    </section>
+  </div>
+
+  <div class="container">
+    <section class="section section--tight">
+      <div class="space-band space-band--p5 reveal">
+        <div>
+          <p class="eyebrow">DUAL SPACE / MEMENTOS</p>
+          <h3>现实 ⇄ 印象空间</h3>
+          <p>普通人的欲望沉入地铁深处，汇成印象空间。切换后整页被猩红吞没、斜切分镜撕开——这就是「改心」的舞台。</p>
+          <div class="actions" style="margin-top:18px">
+            <button class="btn btn--primary btn--sm" data-toggle-space><span>切换印象空间</span><i>▲</i></button>
+          </div>
+        </div>
+        <div class="space-preview space-preview--p5" aria-hidden="true"><b>M</b></div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<!-- ============================================================= TIMELINE -->
+<section class="view" data-view="timeline" id="view-timeline">
+  <div class="view-head">
+    <div class="container">
+      <p class="eyebrow">HISTORY / 1996 — 2027</p>
+      <h2>年代史<em>HISTORY</em></h2>
+      <p>两条时间线：一条是现实世界的发售史，一条是作品内部发生的故事。切换看看，你会发现它们并不是同一件事。</p>
+      <span class="ghost-num" aria-hidden="true">96</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="toolbar toolbar--split">
+      <div class="chips" id="tlChips" role="group" aria-label="按类型筛选年表"></div>
+      <div class="tl-toggle" role="group" aria-label="切换年表">
+        <button class="is-active" data-mode="release">发售年表<small>REAL WORLD</small></button>
+        <button data-mode="world">世界观年表<small>IN-UNIVERSE</small></button>
+      </div>
+    </div>
+    <div id="tlList" class="tl-list"></div>
+  </div>
+</section>
+
+<!-- ============================================================= ARCHIVE -->
+<section class="view" data-view="archive" id="view-archive">
+  <div class="view-head">
+    <div class="container">
+      <p class="eyebrow">GAME ARCHIVE / 26 TITLES</p>
+      <h2>作品档案<em>ARCHIVE</em></h2>
+      <p>本篇、强化版、重制、外传与影像。搜索、筛选、标星收藏——所有资料都来自公开信息，错误欢迎指正。</p>
+      <span class="ghost-num" aria-hidden="true">26</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="toolbar">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="archiveSearch" placeholder="搜索作品 / 平台 / 关键词…" aria-label="搜索作品">
+      </label>
+      <div class="chips" id="arcChips" role="group" aria-label="按类型筛选作品"></div>
+      <div class="select-wrap">
+        <select id="arcSort" aria-label="排序方式">
+          <option value="date-desc">按发售日 · 新 → 旧</option>
+          <option value="date-asc">按发售日 · 旧 → 新</option>
+          <option value="title">按名称</option>
+          <option value="cat">按类型</option>
+        </select>
+      </div>
+      <button class="switch" id="favFilter" aria-pressed="false"><i></i>只看收藏</button>
+      <span class="result-count" id="arcCount"></span>
+    </div>
+    <div class="game-grid" id="gameGrid"></div>
+  </div>
+</section>
+
+<!-- ============================================================= ARCANA -->
+<section class="view" data-view="arcana" id="view-arcana">
+  <div class="view-head">
+    <div class="container">
+      <p class="eyebrow">TAROT / 0 — XXI</p>
+      <h2>阿尔卡那<em>ARCANA</em></h2>
+      <p>从 0 号愚者到 XXI 号世界。整套塔罗是系列的骨架：每一张牌都对应一种人格、一段关系，或一次选择。点击翻牌。</p>
+      <span class="ghost-num" aria-hidden="true">XXII</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="arcana-tools">
+      <p class="note">牌面图案由程序按编号生成，不复制官方美术。正位置 / 逆位置的两行小字，是这张牌在这一系列里的两种读法。</p>
+      <button class="btn btn--primary btn--sm" id="arcDrawBtn"><span>抽一张牌</span><i>✦</i></button>
+    </div>
+    <div class="arcana-grid" id="arcanaGrid"></div>
+    <div id="arcDrawResult"></div>
+  </div>
+</section>
+
+<!-- ============================================================= QUIZ -->
+<section class="view" data-view="quiz" id="view-quiz">
+  <div class="view-head">
+    <div class="container">
+      <p class="eyebrow">COMPATIBILITY TEST / 7 QUESTIONS</p>
+      <h2>阿尔卡那测验<em>QUIZ</em></h2>
+      <p>七道题，没有正确答案。回答完之后，你会得到一张属于你的塔罗牌。</p>
+      <span class="ghost-num" aria-hidden="true">?</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="quiz-wrap" id="quizStage"></div>
+  </div>
+</section>
+
+<!-- ============================================================= MUSIC -->
+<section class="view" data-view="music" id="view-music">
+  <div class="view-head">
+    <div class="container">
+      <p class="eyebrow">SOUND SYSTEM / WEB AUDIO</p>
+      <h2>声音<em>SOUND</em></h2>
+      <p>四首用 Web Audio 实时合成的原创片段——没有音频文件，全部由振荡器当场演奏。戴着耳机，然后把影时间打开。</p>
+      <span class="ghost-num" aria-hidden="true">♪</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="player">
+      <div class="player-vis">
+        <canvas id="viz" aria-hidden="true"></canvas>
+        <div class="viz-label is-stopped" id="vizLabel"><span class="rec"></span><span id="vizState">STANDBY</span></div>
+        <div class="viz-read" id="vizRead">PROCEDURAL SYNTH · 44.1kHz</div>
+      </div>
+      <div class="player-side">
+        <div class="np">
+          <span class="mono">NOW PLAYING</span>
+          <b id="npTitle">Dark Hour Drift</b>
+          <span id="npSub">影时间 · 00:00</span>
+        </div>
+        <div class="transport">
+          <button class="t-btn" id="prevBtn" aria-label="上一首">◄◄</button>
+          <button class="play-big" id="playBtn" aria-label="播放">▶</button>
+          <button class="t-btn" id="nextBtn" aria-label="下一首">►►</button>
+          <label class="vol"><span>VOL</span><input type="range" id="volRange" min="0" max="100" value="72" aria-label="音量"></label>
+        </div>
+        <div class="player-meta">
+          <div><span>BPM</span><b id="metaBpm">128</b></div>
+          <div><span>KEY</span><b id="metaKey">A minor</b></div>
+          <div><span>MOOD</span><b id="metaMood">acid jazz</b></div>
+          <div><span>ENGINE</span><b>Web Audio</b></div>
+        </div>
+      </div>
+    </div>
+    <ul class="track-list" id="trackList"></ul>
+    <p class="audio-note"><b>原创说明：</b>这里的旋律、和声与节奏均为本站原创，仅模仿"酸性爵士 / 都市流行"的气质，不包含任何官方曲目。音频在本地实时生成，可以离线运行。</p>
+  </div>
+</section>
+
+<!-- ============================================================= ABOUT -->
+<section class="view" data-view="about" id="view-about">
+  <div class="view-head">
+    <div class="container">
+      <p class="eyebrow">ABOUT THIS PROJECT</p>
+      <h2>关于<em>ABOUT</em></h2>
+      <p>一份课程作业：把《女神异闻录》P3 / P4 / P5 三作拆成三种颜色、三套版面与三种空间。</p>
+      <span class="ghost-num" aria-hidden="true">03</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-grid">
+      <article class="prose">
+        <h3>这是什么</h3>
+        <p>这是一个纯前端的<strong>女神异闻录入门推荐站</strong>，面向<b>完全没接触过这个 IP 的人</b>：首页先用一句话讲清「它是什么」，再用「哪一作适合你」帮你三选一，配齐口碑、避坑与常见问题；每作另有独立页面与美术风格（P3 深夜蓝、P4 明黄、P5 猩红），并各自保留「普通 / 异世界」双空间——影时间、电视世界、印象空间。角色、面具按作品归位，另有一条共用的年代史、作品库、22 张塔罗与一个可玩的阿尔卡那测验。所有内容都写在 <code>js/data.js</code> 里，改一行字就能更新全站。</p>
+
+        <h3>三种颜色，一种骨架</h3>
+        <p>P3 的「深夜蓝 × 斜切」是本站的骨架；P4 把它换成「明黄 × 电视雪花」，P5 换成「猩红 × 漫画分镜」。三者共用同一套版式语言与组件，只通过 CSS 变量换肤——这也是本作业最想说明的一点：<strong>颜色本身就是叙事</strong>。</p>
+        <ul>
+          <li><b>P3</b>：深蓝作底、青色高光；切成影时间后整套变量翻转为病态黄绿。</li>
+          <li><b>P4</b>：明黄 × 黑、圆润几何；切成电视空间后叠加雪花与扫描线，转为电波紫。</li>
+          <li><b>P5</b>：猩红 × 黑、硬边漫画；切成印象空间后转为紫黑并浮出斜切分镜。</li>
+        </ul>
+
+        <h3>交互清单</h3>
+        <ul>
+          <li>三作页：各作独立美术风格，页内 + 顶栏均可切换「普通 / 异世界」双空间。</li>
+          <li>真实时间时钟：显示当前时间与距离午夜的进度，午夜前后会提示影时间。</li>
+          <li>年代史：发售 / 世界观双模式，按类型筛选，点卡片打开详情侧栏。</li>
+          <li>作品：关键词搜索、类型筛选、排序、收藏（保存在本地）。</li>
+          <li>角色：按 P3 / P4 / P5 归位，卡片 3D 翻面看阿尔卡那与人格面具。</li>
+          <li>面具：每作独立的<b>面具图鉴</b>，收录每张面具的获取路径与代表性技能，可按获取方式（初始 / 剧情·觉醒 / 合体 / 支援）筛选。</li>
+          <li>塔罗：22 张牌翻面、单张抽牌、每日一牌。</li>
+          <li>测验：七题计分，结果对应一张阿尔卡那，可保存。</li>
+          <li>声音：四首 Web Audio 实时合成曲，带频谱可视化；全站配乐可开关。</li>
+          <li>彩蛋：跟随鼠标的蓝色蝴蝶、按 <span class="kbd">D</span> 切换空间、按 <span class="kbd">M</span> 静音。</li>
+        </ul>
+
+        <h3>技术</h3>
+        <p>没有框架、没有构建步骤、没有外部 CDN。打开 <code>index.html</code> 就能跑，适合交作业和离线演示。</p>
+
+        <h3>声明</h3>
+        <p>本站是<b>非商业的同人 / 课程作业</b>，与 ATLUS、SEGA 没有任何关系。《女神异闻录》系列的名称、角色与世界观版权归其权利人所有。角色立绘与作品主视觉取自 <b>P3R / P4R / P5R 及各作官方网站</b>，版权归 ATLUS / SEGA 所有，仅在本作业中作展示用途；塔罗星图、程序化封面、牌面与粒子等其余视觉为 CSS / SVG 生成，音乐由 Web Audio 实时合成，台词为印象式改写。资料如有错误，以官方信息为准。</p>
+      </article>
+
+      <aside>
+        <div class="side-card">
+          <h4>PROJECT DATA</h4>
+          <dl>
+            <dt>类型</dt><dd>课程作业 · 单页应用</dd>
+            <dt>主题</dt><dd>P3 / P4 / P5 三作介绍</dd>
+            <dt>作品数</dt><dd>26</dd>
+            <dt>时间跨度</dt><dd>1996 — 2027</dd>
+            <dt>离线</dt><dd>完全可离线运行</dd>
+          </dl>
+        </div>
+        <div class="side-card">
+          <h4>STACK</h4>
+          <div class="stack">
+            <span>HTML5</span><span>CSS3</span><span>Vanilla JS</span>
+            <span>Canvas 2D</span><span>SVG</span><span>Web Audio API</span>
+            <span>localStorage</span>
+          </div>
+        </div>
+        <div class="side-card">
+          <h4>SHORTCUTS</h4>
+          <dl>
+            <dt><span class="kbd">D</span></dt><dd>切换空间（影时间 / 电视 / 印象）</dd>
+            <dt><span class="kbd">M</span></dt><dd>配乐开关</dd>
+            <dt><span class="kbd">/</span></dt><dd>聚焦搜索框</dd>
+            <dt><span class="kbd">ESC</span></dt><dd>关闭侧栏 / 弹层</dd>
+            <dt><span class="kbd">1–7</span></dt><dd>切换页面</dd>
+          </dl>
+        </div>
+        <div class="side-card">
+          <h4>IMAGE SOURCES</h4>
+          <p style="font-size:0.76rem;color:var(--muted);line-height:1.8">
+            角色立绘：P3R / P4R / P5R 官方站点。<br>
+            作品主视觉：各作官网公开的 og:image。<br>
+            版权归 ATLUS / SEGA，仅用于课程作业展示。
+          </p>
+          <p style="font-size:0.74rem;margin-top:10px;display:grid;gap:4px">
+            <a href="https://p3re.jp/" target="_blank" rel="noopener" style="color:var(--cyan);border-bottom:1px solid currentColor;width:max-content">p3re.jp ↗</a>
+            <a href="https://p4re.jp/" target="_blank" rel="noopener" style="color:var(--cyan);border-bottom:1px solid currentColor;width:max-content">p4re.jp ↗</a>
+            <a href="https://p5r.jp/" target="_blank" rel="noopener" style="color:var(--cyan);border-bottom:1px solid currentColor;width:max-content">p5r.jp ↗</a>
+          </p>
+        </div>
+        <div class="side-card">
+          <h4>SOURCES</h4>
+          <p style="font-size:0.76rem;color:var(--muted);line-height:1.8">
+            资料整理自 Atlus 官方公开信息、各作官网与公开百科。发售日为日本首发日，部分平台版本存在差异。
+          </p>
+          <p style="font-size:0.76rem;margin-top:8px">
+            <a href="https://persona.atlus.com/" target="_blank" rel="noopener" style="color:var(--cyan);border-bottom:1px solid currentColor">Atlus 官方站点 ↗</a>
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================ 页脚 ============================ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <b>女神异闻录 · 介绍网站</b>
+        <p>P3 / P4 / P5 三作介绍：三种美术风格、各自的「普通 / 异世界」双空间，以及共用的年代史、作品、塔罗与测验。</p>
+      </div>
+      <div class="footer-col">
+        <h5>WORKS</h5>
+        <a href="#/p3">女神异闻录 3 · 影时间</a>
+        <a href="#/p4">女神异闻录 4 · 电视世界</a>
+        <a href="#/p5">女神异闻录 5 · 印象空间</a>
+      </div>
+      <div class="footer-col">
+        <h5>EXPLORE</h5>
+        <a href="#/timeline">年代史</a>
+        <a href="#/archive">作品</a>
+        <a href="#/arcana">塔罗</a>
+        <a href="#/quiz">测验</a>
+      </div>
+      <div class="footer-col">
+        <h5>PROJECT</h5>
+        <a href="#/music">声音系统</a>
+        <a href="#/about">设计与声明</a>
+        <a href="#/">回到主页</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>FAN PROJECT · NOT AFFILIATED WITH ATLUS / SEGA</span>
+      <span>ARTWORK © ATLUS / SEGA · COURSEWORK ONLY</span>
+      <span>© 2026 · 课程作业</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============================ 侧栏与弹层 ============================ -->
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="作品详情">
+  <button class="drawer-close" id="drawerClose" aria-label="关闭">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l12 12M14 2L2 14"/></svg>
+  </button>
+  <div class="drawer-scroll" id="drawerBody"></div>
+</aside>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
